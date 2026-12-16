@@ -1,57 +1,46 @@
 
 import React, { useState } from "react";
-import './../styles/App.css';
+import "./../styles/App.css";
 
 const API_KEY = "4131d29f";
 
 const App = () => {
-
   const [search, setSearch] = useState("");
-  const [movie, setMovie] = useState(null);
+  const [movies, setMovies] = useState([]);
   const [error, setError] = useState("");
 
   const searchMovie = async () => {
-
     if (!search.trim()) {
-      setMovie(null);
+      setMovies([]);
       setError("Invalid movie name. Please try again.");
       return;
     }
 
     try {
-
       const response = await fetch(
-        `https://www.omdbapi.com/?t=${encodeURIComponent(search)}&apikey=${API_KEY}`
+        `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(search)}`
       );
 
       const data = await response.json();
 
       if (data.Response === "True") {
-
-        setMovie(data);
+        setMovies(data.Search);
         setError("");
-
       } else {
-
-        setMovie(null);
+        setMovies([]);
         setError("Invalid movie name. Please try again.");
-
       }
 
       console.log(data);
-
     } catch (err) {
-
-      setMovie(null);
+      setMovies([]);
       setError("Invalid movie name. Please try again.");
-
     }
   };
 
   return (
     <div>
-
-      <h1>Movie Search</h1>
+      <h1>Search Movie</h1>
 
       <input
         type="text"
@@ -64,9 +53,12 @@ const App = () => {
         Search
       </button>
 
-      {movie && (
-        <div>
+      {error && (
+        <p className="error">{error}</p>
+      )}
 
+      {movies.map((movie) => (
+        <div key={movie.imdbID}>
           <h2>
             {movie.Title} ({movie.Year})
           </h2>
@@ -80,14 +72,8 @@ const App = () => {
             alt={movie.Title}
             width="300"
           />
-
         </div>
-      )}
-
-      {error && (
-        <p className="error">{error}</p>
-      )}
-
+      ))}
     </div>
   );
 };
