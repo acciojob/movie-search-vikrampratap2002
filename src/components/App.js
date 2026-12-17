@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./../styles/App.css";
 
-const API_KEY = "4131d29f";
+const API_KEY = "99eb9fd1";
 
 const App = () => {
   const [search, setSearch] = useState("");
